@@ -9,7 +9,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const PREDICTION =
-  "December 31, 2026: the world ends at 11:59 p.m. when the countdown clock hits zero, humanity cheers, and the universe, taking it literally, switches itself off.";
+  "December 31, 2026: the world ends at midnight, when the countdown hits zero, humanity cheers, and the universe, taking it literally, switches itself off.";
 
 function verifyPrediction(text: string): void {
   // Gate check, mirroring the house scorer: UTF-8 text, 1-200 characters,
