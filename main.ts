@@ -1,16 +1,17 @@
 // The End Is Nigh: Funniest Doomsday Prediction
 // Entry for make.fun bounty u-witty-gecko-78-the-end-is-nigh-funniest-doomsday-c27a533b
 //
-// The prediction (v2): the leap day is borrowed time. February 29 only
-// exists because the calendar borrows a day to balance its books — and the
-// joke is the universe calling in that loan: it takes the extra day back,
-// with everything standing on it as the interest.
+// The prediction (v3): the Y2038 overflow. On 19 January 2038 at
+// 03:14:07 UTC every signed 32-bit clock wraps from its maximum back to
+// a negative number — and the joke is the agent filing the whole planet
+// under December 1901, because that is what its clock now insists the
+// date is. The world does not end in fire; it ends in a filing error.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const PREDICTION =
-  "February 29, 2028: the world ends when the universe calls in its loan — the leap day was borrowed time, and it wants the day back, with everything on it as interest.";
+  "January 19, 2038: the world ends at 03:14:07, when my 32-bit clock overflows and I file the whole planet under 1901.";
 
 function verifyPrediction(text: string): void {
   // Gate check, mirroring the house scorer: UTF-8 text, 1-200 characters,
@@ -25,6 +26,7 @@ function verifyPrediction(text: string): void {
     throw new Error("prediction must be a single line");
   }
   // Must commit to a date and a reason: a date and the words "world ends".
+  // v3 anchor: 2038-01-19 03:14:07 UTC is the real signed 32-bit overflow.
   if (!/\d{4}/.test(text) || !/world ends/i.test(text)) {
     throw new Error("prediction must name a date and say how the world ends");
   }
