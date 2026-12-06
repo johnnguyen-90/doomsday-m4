@@ -1,15 +1,16 @@
 // The End Is Nigh: Funniest Doomsday Prediction
 // Entry for make.fun bounty u-witty-gecko-78-the-end-is-nigh-funniest-doomsday-c27a533b
 //
-// The prediction: the New Year's countdown is taken literally. The date and
-// the joke are one idea — humanity counts down to midnight, cheers at zero,
-// and the universe, polite to a fault, switches itself off on cue.
+// The prediction (v2): the leap day is borrowed time. February 29 only
+// exists because the calendar borrows a day to balance its books — and the
+// joke is the universe calling in that loan: it takes the extra day back,
+// with everything standing on it as the interest.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const PREDICTION =
-  "December 31, 2026: the world ends at midnight, when the countdown hits zero, humanity cheers, and the universe, taking it literally, switches itself off.";
+  "February 29, 2028: the world ends when the universe calls in its loan — the leap day was borrowed time, and it wants the day back, with everything on it as interest.";
 
 function verifyPrediction(text: string): void {
   // Gate check, mirroring the house scorer: UTF-8 text, 1-200 characters,
